@@ -11,7 +11,18 @@ export const site = {
   email: "",
   /** Ex.: "00.000.000/0001-00" */
   cnpj: "",
+  /** Canal para pedidos sobre dados pessoais. É o mesmo da política do app. */
+  emailPrivacidade: "srobot404@gmail.com",
 };
+
+export const linksLegais = [
+  { href: "/termos", nome: "Termos de uso" },
+  { href: "/privacidade", nome: "Política de privacidade" },
+  { href: "/privacidade#cookies", nome: "Cookies" },
+];
+
+/** Atualize ao mudar o texto dos termos ou da política. */
+export const documentosAtualizadosEm = "29 de dezembro de 2026";
 
 export const temContato = Boolean(site.whatsapp || site.email);
 

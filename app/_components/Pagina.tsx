@@ -1,6 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { linkWhatsapp, mostrarContato, site, temContato } from "@/lib/site";
+import { projetos } from "@/lib/projetos";
+import {
+  linksLegais,
+  linkWhatsapp,
+  mostrarContato,
+  site,
+  temContato,
+} from "@/lib/site";
 import { texto, titulo } from "../fontes";
 import s from "../site.module.css";
 import { GoogleAnalytics } from "./GoogleAnalytics";
@@ -10,11 +17,33 @@ export function Pagina({ children }: { children: ReactNode }) {
     <div id="topo" className={`${titulo.variable} ${texto.variable} ${s.pagina}`}>
       {children}
       <footer className={`${s.largura} ${s.rodape}`}>
-        <span>
-          © {new Date().getFullYear()} {site.nome}
-          {site.cnpj && ` | CNPJ ${site.cnpj}`}
-        </span>
-        {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        <nav aria-label="Rodapé" className={s.rodapeLinks}>
+          <ul>
+            <li>
+              <Link href="/analise-de-contratos">Análise de contratos</Link>
+            </li>
+            {projetos.map((projeto) => (
+              <li key={projeto.href}>
+                <Link href={projeto.href}>{projeto.nome}</Link>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {linksLegais.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.nome}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className={s.rodapeBase}>
+          <span>
+            © {new Date().getFullYear()} {site.nome}. Todos os direitos
+            reservados.
+            {site.cnpj && ` CNPJ ${site.cnpj}`}
+          </span>
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        </div>
       </footer>
       <GoogleAnalytics />
     </div>
@@ -26,7 +55,8 @@ export function Cabecalho({
   acao,
 }: {
   links: { href: string; nome: string }[];
-  acao: string;
+  /** Leva à seção #contato. Omita em páginas que não têm essa seção. */
+  acao?: string;
 }) {
   return (
     <header className={`${s.largura} ${s.cabecalho}`}>
@@ -47,7 +77,7 @@ export function Cabecalho({
             {link.nome}
           </Link>
         ))}
-        {mostrarContato && (
+        {mostrarContato && acao && (
           <a href="#contato" className={s.menuAcao}>
             {acao}
           </a>

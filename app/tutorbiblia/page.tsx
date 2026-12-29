@@ -3,6 +3,7 @@
 import type React from "react";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
+import { linksLegais } from "@/lib/site";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.srobot.biblesmartai&safe=active";
@@ -173,6 +174,13 @@ export default function TutorBibliaPage() {
 
       {/* FOOTER */}
       <footer style={styles.footer}>
+        <nav aria-label="Rodapé" style={styles.footerLinks}>
+          {linksLegais.map((link) => (
+            <Link key={link.href} href={link.href} style={styles.footerLink}>
+              {link.nome}
+            </Link>
+          ))}
+        </nav>
         © {new Date().getFullYear()} Srobot. Todos os direitos reservados.
       </footer>
     </main>
@@ -391,5 +399,20 @@ const styles: { [k: string]: React.CSSProperties } = {
     color: "white",
     fontSize: 14,
     marginTop: 50,
+  },
+
+  footerLinks: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "0 24px",
+    marginBottom: 8,
+  },
+
+  footerLink: {
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: 44,
+    color: "white",
   },
 };
