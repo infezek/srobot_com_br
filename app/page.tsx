@@ -1,304 +1,235 @@
-"use client";
-
-import type React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { projetos } from "@/lib/projetos";
+import { mostrarContato } from "@/lib/site";
+import { Ilustracao } from "./_components/Ilustracao";
+import { BotoesContato, Cabecalho, Pagina } from "./_components/Pagina";
+import contrato from "./_img/contrato.svg";
+import acenando from "./_img/robo-acenando.svg";
+import espiando from "./_img/robo-espiando.svg";
+import programando from "./_img/robo-programando.svg";
+import s from "./site.module.css";
 
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const clausulas = [
+  {
+    numero: 4,
+    trecho:
+      "Renova-se automaticamente por igual período, salvo aviso com 90 dias de antecedência.",
+    titulo: "Renovação automática",
+    nota: "O prazo de aviso é longo. Vale anotar a data-limite ou negociar 30 dias.",
+  },
+  {
+    numero: 7,
+    trecho:
+      "Na rescisão antecipada, a CONTRATANTE pagará multa de 50% do valor restante.",
+    titulo: "Multa para um lado só",
+    nota: "Só a contratante paga, e o percentual é alto. Avalie pedir reciprocidade e redução.",
+  },
+  {
+    numero: 12,
+    trecho: "O preço será reajustado anualmente, a critério da CONTRATADA.",
+    titulo: "Reajuste sem índice",
+    nota: "O texto não define um índice. Considere fixar IPCA ou IGP-M.",
+  },
+];
+
+const passos = [
+  {
+    titulo: "Acompanhamos quem faz o trabalho",
+    texto:
+      "Antes de escrever código, entendemos a rotina e onde o tempo se perde.",
+  },
+  {
+    titulo: "Testamos um protótipo com casos reais",
+    texto: "Uma versão simples já mostra o que ajuda e o que atrapalha.",
+  },
+  {
+    titulo: "Colocamos no ar e continuamos por perto",
+    texto:
+      "O produto melhora com o uso, com ajustes a partir do que os clientes contam.",
+  },
+];
+
+function Clausula({ item }: { item: (typeof clausulas)[number] }) {
   return (
-    <>
-      <main style={styles.page}>
-        <header style={styles.header}>
-          <div style={styles.headerInner}>
-            <Link href="/" style={styles.brand}>
-              Srobot
-            </Link>
-
-            <nav style={styles.nav} aria-label="Navegação principal">
-              <a href="#sobre" style={styles.navLink}>
-                Quem somos
-              </a>
-              <a href="#produto" style={styles.navLink}>
-                Produto
-              </a>
-              <a href="#contato" style={styles.navLink}>
-                Contato
-              </a>
-            </nav>
-
-            <Link href="/tutorbiblia" style={styles.headerCta}>
-              Tutor Bíblia
-            </Link>
-          </div>
-        </header>
-
-        {/* HERO */}
-        <section style={styles.hero}>
-          <div style={styles.heroInner}>
-            <span style={styles.badge}>
-              Educação • IA • Experiência simples
-            </span>
-
-            <h1 style={styles.title}>
-              Transforme conhecimento em experiências digitais inteligentes.
-            </h1>
-
-            <p style={styles.subtitle}>
-              Aplicativos modernos, intuitivos e acessíveis para acelerar o
-              aprendizado.
-            </p>
-
-            <div style={styles.buttons}>
-              <Link href="/tutorbiblia" style={styles.primaryButton}>
-                Conheça o Tutor Bíblia
-              </Link>
-              <a href="#sobre" style={styles.secondaryButton}>
-                Saiba mais
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* SOBRE */}
-        <section id="sobre" style={styles.section}>
-          <div style={styles.sectionInner}>
-            <h2 style={styles.sectionTitle}>Quem somos</h2>
-
-            <div style={styles.featureGrid}>
-              <div style={styles.featureCard}>
-                <h3 style={styles.featureTitle}>Design centrado no usuário</h3>
-                <p style={styles.featureText}>Interfaces limpas e rápidas.</p>
-              </div>
-
-              <div style={styles.featureCard}>
-                <h3 style={styles.featureTitle}>Conteúdo estruturado</h3>
-                <p style={styles.featureText}>
-                  Informação organizada passo a passo.
-                </p>
-              </div>
-
-              <div style={styles.featureCard}>
-                <h3 style={styles.featureTitle}>Acessível</h3>
-                <p style={styles.featureText}>
-                  Funciona bem em qualquer dispositivo.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* PRODUTO */}
-        <section id="produto" style={styles.sectionAlt}>
-          <div style={styles.sectionInner}>
-            <h2 style={styles.sectionTitle}>Tutor Bíblia</h2>
-
-            <div style={styles.productGrid}>
-              <div style={styles.productCard}>
-                <p style={styles.text}>
-                  Estude a Bíblia com explicações claras e organizadas.
-                </p>
-
-                <ul style={styles.list}>
-                  <li>Explicações detalhadas</li>
-                  <li>Organização por temas</li>
-                  <li>Experiência simples</li>
-                </ul>
-
-                <Link href="/tutorbiblia" style={styles.primaryButton}>
-                  Saiba mais
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer style={styles.footer}>
-          © {new Date().getFullYear()} Srobot
-        </footer>
-      </main>
-    </>
+    <label className={s.clausula}>
+      <input
+        type="radio"
+        name="clausula"
+        value={item.numero}
+        defaultChecked={item.numero === 7}
+        className={s.radio}
+      />
+      <strong>{item.numero}.</strong> <mark>{item.trecho}</mark>
+    </label>
   );
 }
 
-const styles: { [key: string]: React.CSSProperties } = {
-  page: {
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-    color: "#0f172a",
-    backgroundColor: "#f8fafc",
-  },
+export default function Inicio() {
+  const [quatro, sete, doze] = clausulas;
 
-  header: {
-    position: "sticky",
-    top: 0,
-    backgroundColor: "white",
-    borderBottom: "1px solid #e2e8f0",
-  },
+  return (
+    <Pagina>
+      <Cabecalho
+        links={[
+          { href: "#projetos", nome: "Projetos" },
+          { href: "#como", nome: "Como trabalhamos" },
+        ]}
+        acao="Falar com a gente"
+      />
 
-  headerInner: {
-    maxWidth: 1100,
-    margin: "0 auto",
-    padding: "16px",
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 12,
-  },
+      <main>
+        <section className={`${s.largura} ${s.abertura}`}>
+          <div className={s.aberturaTexto}>
+            <h1 className={s.h1}>Software para o trabalho que toma o seu dia</h1>
+            <p className={s.chamada}>
+              Criamos ferramentas para públicos específicos. Para advogados, uma
+              que lê o contrato e marca as cláusulas que pedem atenção.
+            </p>
+            <div className={s.botoes}>
+              <Link href="/analise-de-contratos" className={s.botao}>
+                Conhecer a análise de contratos
+              </Link>
+              <a href="#projetos" className={s.botaoTexto}>
+                Ver todos os projetos
+              </a>
+            </div>
+          </div>
 
-  brand: {
-    fontWeight: 800,
-    fontSize: 18,
-    textDecoration: "none",
-    color: "#1e293b",
-  },
+          <div className={s.aberturaDemo}>
+            <Ilustracao
+              src={espiando}
+              alt="Robô da srobot espiando por cima de um contrato, com um marca-texto na mão"
+              className={s.espiando}
+              prioridade
+            />
+            <div className={`${s.folha} ${s.demoInicio}`}>
+              <fieldset className={s.contrato}>
+                <legend className={s.contratoTitulo}>
+                  Contrato de prestação de serviços
+                </legend>
+                <Clausula item={quatro} />
+                <Clausula item={sete} />
+                <p className={s.clausulaNeutra}>
+                  <strong>9.</strong> As partes manterão sigilo sobre as
+                  informações trocadas.
+                </p>
+                <Clausula item={doze} />
+              </fieldset>
+              <div className={s.notas} aria-live="polite">
+                {clausulas.map((item) => (
+                  <div key={item.numero} className={s.nota}>
+                    <p className={s.notaTitulo}>{item.titulo}</p>
+                    <p>{item.nota}</p>
+                  </div>
+                ))}
+              </div>
+              <p className={s.legenda}>
+                Exemplo ilustrativo. Toque em um trecho marcado.
+              </p>
+            </div>
+          </div>
+        </section>
 
-  nav: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: 12,
-  },
+        <section id="projetos" className={s.projetos}>
+          <div className={s.largura}>
+            <div className={s.projetosTopo}>
+              <h2 className={s.h2}>Projetos</h2>
+              <p>
+                Cada projeto atende um público e tem a sua própria cor de
+                marca-texto.
+              </p>
+            </div>
 
-  navLink: {
-    textDecoration: "none",
-    color: "#475569",
-    fontWeight: 600,
-  },
+            <article className={s.destaque}>
+              <div className={s.destaqueTexto}>
+                <h3>
+                  <mark>Análise de contratos</mark>
+                </h3>
+                <p>
+                  Para advogados e escritórios. Envie o contrato, veja as
+                  cláusulas de risco marcadas no próprio texto e decida o que
+                  negociar.
+                </p>
+                <Link href="/analise-de-contratos" className={s.botaoClaro}>
+                  Ver o projeto
+                </Link>
+              </div>
+              <Ilustracao src={contrato} alt="" className={s.destaqueImagem} />
+            </article>
 
-  headerCta: {
-    backgroundColor: "#2563eb",
-    color: "white",
-    padding: "10px 14px",
-    borderRadius: 10,
-    textDecoration: "none",
-    fontWeight: 700,
-  },
+            <div className={s.grade}>
+              {projetos.map((projeto) => (
+                <article key={projeto.nome} className={s.projeto}>
+                  <div className={s.projetoTexto}>
+                    <h3>{projeto.nome}</h3>
+                    <p>{projeto.texto}</p>
+                    <Link href={projeto.href} className={s.botaoTexto}>
+                      {projeto.acao}
+                    </Link>
+                  </div>
+                  <svg viewBox="0 0 300 64" className={s.caneta} aria-hidden="true">
+                    <path d="M5 18h127v28H5a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5z" fill={projeto.cor} />
+                    <path d="M112 24l20-4v24l-20-3z" fill="#17171A" />
+                    <path d="M132 14l20-6v48l-20-6z" fill="#8C8E96" />
+                    <rect x="152" y="6" width="148" height="52" rx="7" fill={projeto.cor} />
+                    <path d="M172 6h11v52h-11z" fill="#17171A" />
+                  </svg>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-  hero: {
-    padding: "64px 20px",
-    textAlign: "center",
-  },
+        <section id="como" className={`${s.largura} ${s.colunas}`}>
+          <div className={s.colunaTitulo}>
+            <h2 className={s.h2}>Como um projeto nasce aqui</h2>
+            <p className={s.apoio}>
+              O mesmo caminho vale para os nossos produtos e para software sob
+              encomenda.
+            </p>
+            <Ilustracao
+              src={programando}
+              alt="Robô da srobot programando em uma mesa"
+              className={s.imagemColuna}
+            />
+          </div>
+          <ol className={s.passos}>
+            {passos.map((passo) => (
+              <li key={passo.titulo}>
+                <div>
+                  <h3>{passo.titulo}</h3>
+                  <p>{passo.texto}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-  heroInner: {
-    maxWidth: 800,
-    margin: "0 auto",
-  },
-
-  badge: {
-    backgroundColor: "#e0f2fe",
-    color: "#0369a1",
-    padding: "6px 12px",
-    borderRadius: 999,
-    fontSize: 14,
-    fontWeight: 600,
-  },
-
-  title: {
-    fontSize: "clamp(28px, 6vw, 48px)",
-    fontWeight: 900,
-    marginTop: 20,
-    lineHeight: 1.1,
-  },
-
-  subtitle: {
-    fontSize: 18,
-    color: "#475569",
-    marginTop: 16,
-  },
-
-  buttons: {
-    marginTop: 24,
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: 12,
-  },
-
-  primaryButton: {
-    backgroundColor: "#2563eb",
-    color: "white",
-    padding: "14px 18px",
-    borderRadius: 12,
-    textDecoration: "none",
-    fontWeight: 700,
-  },
-
-  secondaryButton: {
-    border: "1px solid #cbd5e1",
-    padding: "14px 18px",
-    borderRadius: 12,
-    textDecoration: "none",
-    fontWeight: 700,
-    color: "#1e293b",
-  },
-
-  section: {
-    padding: "60px 20px",
-  },
-
-  sectionAlt: {
-    padding: "60px 20px",
-    backgroundColor: "#f1f5f9",
-  },
-
-  sectionInner: {
-    maxWidth: 1000,
-    margin: "0 auto",
-  },
-
-  sectionTitle: {
-    textAlign: "center",
-    fontSize: 28,
-    fontWeight: 800,
-    marginBottom: 32,
-  },
-
-  featureGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-    gap: 16,
-  },
-
-  featureCard: {
-    padding: 20,
-    borderRadius: 14,
-    border: "1px solid #e2e8f0",
-    backgroundColor: "white",
-  },
-
-  featureTitle: {
-    fontWeight: 700,
-    marginBottom: 8,
-  },
-
-  featureText: {
-    color: "#475569",
-  },
-
-  productGrid: {
-    display: "grid",
-    gridTemplateColumns: "1fr",
-  },
-
-  productCard: {
-    padding: 24,
-    borderRadius: 16,
-    backgroundColor: "white",
-    border: "1px solid #e2e8f0",
-  },
-
-  list: {
-    margin: "16px 0",
-    paddingLeft: 20,
-  },
-
-  text: {
-    color: "#475569",
-  },
-
-  footer: {
-    padding: 24,
-    textAlign: "center",
-    backgroundColor: "#0f172a",
-    color: "white",
-    marginTop: 40,
-  },
-};
+        {mostrarContato && (
+          <section id="contato" className={`${s.largura} ${s.contato}`}>
+            <div className={s.contatoCaixa}>
+              <div className={s.contatoTexto}>
+                <h2 className={s.h2Grande}>
+                  Qual tarefa você faria questão de nunca mais repetir?
+                </h2>
+                <p>
+                  Conte para a gente. Pode virar o próximo projeto, ou um
+                  sistema só para a sua empresa.
+                </p>
+                <BotoesContato mensagem="Olá! Vim pelo site da srobot e quero falar sobre um projeto." />
+              </div>
+              <Ilustracao
+                src={acenando}
+                alt="Robô da srobot acenando"
+                className={s.contatoImagem}
+              />
+            </div>
+          </section>
+        )}
+      </main>
+    </Pagina>
+  );
+}

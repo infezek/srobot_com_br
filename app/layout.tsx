@@ -1,41 +1,26 @@
 import "./globals.css";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
-const inter = Inter({ subsets: ["latin"] });
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "srobot - Tutor Bíblia",
+  metadataBase: new URL(site.url),
+  title: "srobot | Software para o trabalho que toma o seu dia",
   description:
-    "Srobot é uma empresa focada no desenvolvimento de aplicativos inteligentes como o Tutor Bíblia, que auxilia no estudo das Escrituras.",
-  keywords: ["Srobot", "Tutor Bíblia", "Estudo Bíblico", "Aplicativo Bíblia"],
+    "A srobot cria software para públicos específicos: análise de contratos para advogados e o Tutor Bíblia para o estudo das Escrituras.",
+  openGraph: { siteName: site.nome, locale: "pt_BR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#C6F432" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-NF2HXMBTV3"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-NF2HXMBTV3');
-          `}
-        </Script>
-      </head>
-
+    <html lang="pt-BR" data-scroll-behavior="smooth">
       <body>
-        <main>
-          {children}
-          <Analytics />
-        </main>
+        {children}
+        <Analytics />
       </body>
     </html>
   );
