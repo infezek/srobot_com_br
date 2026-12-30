@@ -8,11 +8,11 @@ export const site = {
   /** Só números, com código do país e DDD. Ex.: "5511999999999" */
   whatsapp: "",
   /** Ex.: "contato@srobot.com.br" */
-  email: "srobot404@gmail.com",
+  email: "contato@srobot.com.br",
   /** Ex.: "00.000.000/0001-00" */
   cnpj: "42.036.330/0001-87",
-  /** Canal para pedidos sobre dados pessoais. É o mesmo da política do app. */
-  emailPrivacidade: "srobot404@gmail.com",
+  /** Canal para pedidos sobre dados pessoais. */
+  emailPrivacidade: "contato@srobot.com.br",
 };
 
 export const linksLegais = [
