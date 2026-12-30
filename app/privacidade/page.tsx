@@ -16,7 +16,8 @@ export default function Privacidade() {
       <h2>A que esta política se aplica</h2>
       <p>
         Esta política trata do site {site.url.replace("https://", "")}. A{" "}
-        {site.nome} é a controladora dos dados descritos aqui, nos termos da Lei
+        {site.nome}
+        {site.cnpj && ` (CNPJ ${site.cnpj})`} é a controladora dos dados descritos aqui, nos termos da Lei
         Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
       </p>
       <p>

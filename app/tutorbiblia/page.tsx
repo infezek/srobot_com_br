@@ -3,7 +3,7 @@
 import type React from "react";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
-import { linksLegais } from "@/lib/site";
+import { linksLegais, site } from "@/lib/site";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.srobot.biblesmartai&safe=active";
@@ -182,6 +182,14 @@ export default function TutorBibliaPage() {
           ))}
         </nav>
         © {new Date().getFullYear()} Srobot. Todos os direitos reservados.
+        {site.cnpj && ` CNPJ ${site.cnpj}`}
+        {site.email && (
+          <div>
+            <a href={`mailto:${site.email}`} style={styles.footerLink}>
+              {site.email}
+            </a>
+          </div>
+        )}
       </footer>
     </main>
   );

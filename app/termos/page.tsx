@@ -15,7 +15,8 @@ export default function Termos() {
       <h2>A que estes termos se aplicam</h2>
       <p>
         Estes termos valem para o uso do site {site.url.replace("https://", "")}
-        , mantido pela {site.nome}. Ao navegar por ele, você concorda com o que
+        , mantido pela {site.nome}
+        {site.cnpj && ` (CNPJ ${site.cnpj})`}. Ao navegar por ele, você concorda com o que
         está escrito aqui.
       </p>
       <p>
