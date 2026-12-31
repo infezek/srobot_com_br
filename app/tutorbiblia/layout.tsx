@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { GoogleAnalytics } from "../_components/GoogleAnalytics";
 
 export const metadata: Metadata = {
-  title: "srobot - Tutor Bíblia",
+  title: "Tutor Bíblia: versículo diário, plano de estudo e chat com IA | srobot",
   description:
-    "Srobot é uma empresa focada no desenvolvimento de aplicativos inteligentes como o Tutor Bíblia, que auxilia no estudo das Escrituras.",
+    "Leia a Bíblia completa, receba um versículo por dia, siga planos de estudo e tire dúvidas no chat com IA. Aplicativo para Android e iOS.",
   keywords: ["Srobot", "Tutor Bíblia", "Estudo Bíblico", "Aplicativo Bíblia"],
   alternates: { canonical: "/tutorbiblia" },
 };
@@ -15,10 +14,5 @@ export default function TutorBibliaLayout({
 }: {
   children: ReactNode;
 }) {
-  return (
-    <>
-      {children}
-      <GoogleAnalytics strategy="afterInteractive" />
-    </>
-  );
+  return children;
 }

@@ -1,426 +1,311 @@
-"use client";
+import type { ReactNode } from "react";
+import { BotoesLoja } from "../_components/BotoesLoja";
+import { Foto } from "../_components/Foto";
+import { Cabecalho, Pagina } from "../_components/Pagina";
+import {
+  arca,
+  arcaCelular,
+  daniel,
+  davi,
+  jonas,
+  marVermelho,
+  paes,
+  pastor,
+} from "../_img/biblia";
+import s from "../site.module.css";
+import b from "./biblia.module.css";
 
-import type React from "react";
-import Link from "next/link";
-import { useEffect, useMemo } from "react";
-import { linksLegais, site } from "@/lib/site";
+const recursos = [
+  {
+    id: "hoje",
+    aba: "Hoje",
+    titulo: "Versículo diário",
+    texto:
+      "Uma reflexão rápida todos os dias. Guarde os seus favoritos e compartilhe com quem precisa ouvir.",
+  },
+  {
+    id: "biblia",
+    aba: "Bíblia",
+    titulo: "Bíblia completa",
+    texto: "Escolha o livro, o capítulo e o versículo e leia ali mesmo.",
+  },
+  {
+    id: "plano",
+    aba: "Plano",
+    titulo: "Plano de estudo",
+    texto:
+      "Trilhas por tema, por livro ou por duração, com o seu progresso à vista.",
+  },
+  {
+    id: "chat",
+    aba: "Chat",
+    titulo: "Chat com IA",
+    texto:
+      "Pergunte sobre uma passagem, um termo ou o contexto histórico e receba uma explicação simples.",
+  },
+];
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.srobot.biblesmartai&safe=active";
+/** Trechos da tradução de Almeida em domínio público. */
+const telas: Record<string, ReactNode> = {
+  hoje: (
+    <>
+      <p className={b.telaTitulo}>Versículo do dia</p>
+      <div className={b.versiculo}>
+        <Foto versoes={pastor} sizes="340px" alt="" />
+        <blockquote>O Senhor é o meu pastor; nada me faltará.</blockquote>
+        <p className={b.referencia}>Salmos 23:1</p>
+      </div>
+      <p className={b.acoes}>
+        <span>Amém</span>
+        <span>Salvar</span>
+        <span>Compartilhar</span>
+      </p>
+    </>
+  ),
+  biblia: (
+    <>
+      <p className={b.telaTitulo}>Gênesis 1</p>
+      <div className={b.leitura}>
+        <p>
+          <sup>1</sup> No princípio criou Deus os céus e a terra.
+        </p>
+        <p>
+          <sup>2</sup> E a terra era sem forma e vazia; e havia trevas sobre a
+          face do abismo; e o Espírito de Deus se movia sobre a face das águas.
+        </p>
+        <p>
+          <sup>3</sup> E disse Deus: Haja luz. E houve luz.
+        </p>
+      </div>
+      <p className={b.acoes}>
+        <span>Anterior</span>
+        <span>Próximo</span>
+      </p>
+    </>
+  ),
+  plano: (
+    <>
+      <p className={b.telaTitulo}>Plano de 7 dias</p>
+      <div className={b.progresso}>
+        <p>
+          <strong>Seu progresso</strong>
+          <span>3 de 7</span>
+        </p>
+        <div>
+          <span />
+        </div>
+      </div>
+      <ol className={b.dias}>
+        <li className={b.feito}>Dia 1</li>
+        <li className={b.feito}>Dia 2</li>
+        <li className={b.feito}>Dia 3</li>
+        <li className={b.agora}>Dia 4: ler agora</li>
+        <li>Dia 5</li>
+        <li>Dia 6</li>
+      </ol>
+    </>
+  ),
+  chat: (
+    <>
+      <p className={b.telaTitulo}>Chat</p>
+      <div className={b.conversa}>
+        <p className={b.pergunta}>Por que o Salmo 23 chama Deus de pastor?</p>
+        <p className={b.resposta}>
+          Davi cuidou de ovelhas antes de ser rei (1 Samuel 16:11). O pastor
+          guia, alimenta e protege o rebanho. Ele usa essa imagem para falar do
+          cuidado de Deus.
+        </p>
+      </div>
+      <p className={b.campo}>Digite sua dúvida...</p>
+    </>
+  ),
+};
 
-const APP_STORE_URL =
-  "https://apps.apple.com/us/app/bible-ai-daily-verse/id6756612611";
+const passagens = [
+  {
+    imagem: marVermelho,
+    alt: "Moisés com o cajado entre duas paredes de água, com o povo atravessando atrás dele",
+    titulo: "O mar se abre",
+    referencia: "Êxodo 14",
+    pergunta: "Para onde o povo estava indo?",
+  },
+  {
+    imagem: davi,
+    alt: "O jovem Davi, com a funda na mão, encara o gigante Golias",
+    titulo: "Davi e Golias",
+    referencia: "1 Samuel 17",
+    pergunta: "Por que Davi recusou a armadura?",
+  },
+  {
+    imagem: jonas,
+    alt: "Jonas de joelhos, orando dentro do grande peixe",
+    titulo: "Jonas e o grande peixe",
+    referencia: "Jonas 1 e 2",
+    pergunta: "Do que Jonas estava fugindo?",
+  },
+  {
+    imagem: daniel,
+    alt: "Daniel orando tranquilo entre leões mansos",
+    titulo: "Daniel na cova dos leões",
+    referencia: "Daniel 6",
+    pergunta: "Quem mandou Daniel para lá?",
+  },
+];
 
-function detectOS(userAgent: string) {
-  const ua = userAgent.toLowerCase();
-  const isAndroid = /android/.test(ua);
-  const isIOS = /iphone|ipad|ipod/.test(ua);
-  return { isAndroid, isIOS };
-}
+const duvidas = [
+  [
+    "O aplicativo é gratuito?",
+    "Baixar é gratuito. Há compras opcionais dentro do aplicativo.",
+  ],
+  [
+    "A inteligência artificial pode errar?",
+    "Pode. Use a resposta como ponto de partida, confira a passagem no texto e converse com quem acompanha a sua caminhada de fé.",
+  ],
+  [
+    "Em quais aparelhos funciona?",
+    "Em celulares Android, pela Play Store, e em iPhone e iPad com iOS 15.1 ou mais recente, pela App Store.",
+  ],
+  [
+    "Não achei pelo nome na App Store. É outro aplicativo?",
+    "É o mesmo. Na App Store ele aparece como Bible AI - Daily Verse.",
+  ],
+];
 
-export default function TutorBibliaPage() {
-  const { isAndroid, isIOS } = useMemo(() => {
-    if (typeof navigator === "undefined")
-      return { isAndroid: false, isIOS: false };
-    return detectOS(navigator.userAgent);
-  }, []);
-
-  const shouldRedirect = isAndroid || isIOS;
-  const storeUrl = isAndroid ? PLAY_STORE_URL : isIOS ? APP_STORE_URL : null;
-  const storeLabel = isAndroid ? "Play Store" : isIOS ? "App Store" : "Loja";
-
-  useEffect(() => {
-    if (!shouldRedirect || !storeUrl) return;
-
-    const t = setTimeout(() => {
-      window.location.href = storeUrl;
-    }, 500);
-
-    return () => clearTimeout(t);
-  }, [shouldRedirect, storeUrl]);
-
+export default function TutorBiblia() {
   return (
-    <main style={styles.page}>
-      {/* HEADER */}
-      <header style={styles.header}>
-        <div style={styles.headerInner}>
-          <Link href="/" style={styles.brand}>
-            Srobot
-          </Link>
-
-          <nav style={styles.nav}>
-            <a href="#recursos" style={styles.navLink}>
-              Recursos
-            </a>
-            <a href="#baixar" style={styles.navLink}>
-              Baixar
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      {/* HERO */}
-      <section style={styles.hero}>
-        <div style={styles.heroInner}>
-          <span style={styles.badge}>Tutor Bíblia</span>
-
-          <h1 style={styles.title}>
-            Estude a Bíblia com paz, clareza e constância.
-          </h1>
-
-          <p style={styles.subtitle}>
-            Versículo diário, plano de estudo e chat com IA para tirar dúvidas
-            com explicações simples e organizadas.
-          </p>
-
-          <div id="baixar" style={styles.ctaRow}>
-            {shouldRedirect && storeUrl ? (
-              <>
-                <a href={storeUrl} style={styles.primaryButton}>
-                  Abrir na {storeLabel}
-                </a>
-
-                <div style={styles.note}>
-                  Redirecionando para a {storeLabel}…
-                </div>
-              </>
-            ) : (
-              <>
-                <a href={PLAY_STORE_URL} style={styles.primaryButton}>
-                  Baixar na Play Store
-                </a>
-
-                <a href={APP_STORE_URL} style={styles.secondaryButton}>
-                  Baixar na App Store
-                </a>
-
-                <div style={styles.note}>
-                  Está no computador? Abra a loja pelo celular.
-                </div>
-              </>
-            )}
-          </div>
-
-          <div style={styles.highlightRow}>
-            <div style={styles.highlightCard}>
-              <div style={styles.highlightTitle}>Versículo diário</div>
-              <div style={styles.highlightText}>
-                Reflexão rápida todos os dias.
-              </div>
-            </div>
-
-            <div style={styles.highlightCard}>
-              <div style={styles.highlightTitle}>Plano de estudo</div>
-              <div style={styles.highlightText}>
-                Trilhas organizadas com progresso.
-              </div>
-            </div>
-
-            <div style={styles.highlightCard}>
-              <div style={styles.highlightTitle}>Chat com IA</div>
-              <div style={styles.highlightText}>
-                Tire dúvidas com clareza e estrutura.
-              </div>
-            </div>
+    <Pagina>
+      <div className={b.ceu}>
+        <Cabecalho
+          links={[
+            { href: "#recursos", nome: "Recursos" },
+            { href: "#passagens", nome: "Passagens" },
+            { href: "#baixar", nome: "Baixar" },
+          ]}
+        />
+        <div className={`${s.largura} ${b.abertura}`}>
+          <div className={b.aberturaTexto}>
+            <p className={b.nome}>Tutor Bíblia</p>
+            <h1 className={s.h1}>
+              Estude a Bíblia com paz, clareza e constância.
+            </h1>
+            <p className={b.chamada}>
+              Versículo diário, plano de estudo e chat com IA para tirar dúvidas
+              com explicações simples e organizadas.
+            </p>
+            <BotoesLoja />
           </div>
         </div>
-      </section>
+        <Foto
+          versoes={arca}
+          celular={arcaCelular}
+          sizes="100vw"
+          alt="Noé na proa da arca com leões, girafas e elefantes, soltando uma pomba sob o arco-íris"
+          className={b.arca}
+          prioridade
+        />
+      </div>
 
-      {/* RECURSOS */}
-      <section id="recursos" style={styles.section}>
-        <div style={styles.sectionInner}>
-          <h2 style={styles.sectionTitle}>Recursos principais</h2>
-
-          <div style={styles.grid}>
-            <div style={styles.card}>
-              <h3 style={styles.cardTitle}>Versículo diário</h3>
-              <p style={styles.cardText}>
-                Ajuda a manter constância e disciplina espiritual.
-              </p>
-            </div>
-
-            <div style={styles.card}>
-              <h3 style={styles.cardTitle}>Plano de estudo</h3>
-              <p style={styles.cardText}>
-                Organização clara para avançar no aprendizado.
-              </p>
-            </div>
-
-            <div style={styles.card}>
-              <h3 style={styles.cardTitle}>Chat com IA</h3>
-              <p style={styles.cardText}>
-                Explicações didáticas sobre passagens e termos bíblicos.
-              </p>
-            </div>
-          </div>
-
-          <div style={styles.finalCta}>
+      <main>
+        <section id="recursos" className={`${s.largura} ${b.recursos}`}>
+          <h2 className={s.h2}>O que você encontra no aplicativo</h2>
+          <div className={b.demo}>
+            <fieldset className={b.lista}>
+              <legend className={s.soLeitor}>Escolha um recurso</legend>
+              {recursos.map((recurso, i) => (
+                <label key={recurso.id} className={b.recurso}>
+                  <input
+                    type="radio"
+                    name="recurso"
+                    value={recurso.id}
+                    defaultChecked={i === 0}
+                    className={s.radio}
+                  />
+                  <strong>{recurso.titulo}</strong>
+                  <span>{recurso.texto}</span>
+                </label>
+              ))}
+            </fieldset>
             <div>
-              <div style={styles.finalTitle}>Baixe o Tutor Bíblia</div>
-              <div style={styles.finalText}>Disponível para Android e iOS.</div>
-            </div>
-
-            <div style={styles.finalActions}>
-              <a href={PLAY_STORE_URL} style={styles.primaryButton}>
-                Play Store
-              </a>
-              <a href={APP_STORE_URL} style={styles.secondaryButton}>
-                App Store
-              </a>
+              <div className={b.celular}>
+                {recursos.map((recurso) => (
+                  <div key={recurso.id} className={b.tela} data-tela={recurso.id}>
+                    {telas[recurso.id]}
+                  </div>
+                ))}
+                <p className={b.abas} aria-hidden="true">
+                  {recursos.map((recurso) => (
+                    <span key={recurso.id} data-aba={recurso.id}>
+                      {recurso.aba}
+                    </span>
+                  ))}
+                </p>
+              </div>
+              <p className={s.legendaFora}>
+                Exemplo ilustrativo. As telas do aplicativo podem ser
+                diferentes.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FOOTER */}
-      <footer style={styles.footer}>
-        <nav aria-label="Rodapé" style={styles.footerLinks}>
-          {linksLegais.map((link) => (
-            <Link key={link.href} href={link.href} style={styles.footerLink}>
-              {link.nome}
-            </Link>
-          ))}
-        </nav>
-        © {new Date().getFullYear()} Srobot. Todos os direitos reservados.
-        {site.cnpj && ` CNPJ ${site.cnpj}`}
-        {site.email && (
-          <div>
-            <a href={`mailto:${site.email}`} style={styles.footerLink}>
-              {site.email}
-            </a>
+        <section id="passagens" className={b.passagens}>
+          <div className={s.largura}>
+            <div className={s.projetosTopo}>
+              <h2 className={s.h2}>Histórias que rendem boas perguntas</h2>
+              <p>Leia a passagem e leve a sua dúvida para o chat.</p>
+            </div>
+            <ul className={b.grade}>
+              {passagens.map((passagem) => (
+                <li key={passagem.titulo}>
+                  <Foto
+                    versoes={passagem.imagem}
+                    sizes="(max-width: 940px) calc(100vw - 48px), 576px"
+                    alt={passagem.alt}
+                  />
+                  <div>
+                    <h3>{passagem.titulo}</h3>
+                    <p className={b.referencia}>{passagem.referencia}</p>
+                    <p>{passagem.pergunta}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-        )}
-      </footer>
-    </main>
+        </section>
+
+        <section id="duvidas" className={`${s.largura} ${s.colunas}`}>
+          <div className={s.colunaTitulo}>
+            <h2 className={s.h2}>Dúvidas comuns</h2>
+          </div>
+          <div className={s.duvidas}>
+            {duvidas.map(([pergunta, resposta], i) => (
+              <details key={pergunta} open={i === 0}>
+                <summary>{pergunta}</summary>
+                <p>{resposta}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section id="baixar" className={`${s.largura} ${s.contato}`}>
+          <div className={`${s.contatoCaixa} ${b.baixar}`}>
+            <div className={s.contatoTexto}>
+              <h2 className={s.h2Grande}>Baixe o Tutor Bíblia</h2>
+              <p>
+                Disponível para Android e iOS. Está no computador? Abra a loja
+                pelo celular.
+              </p>
+              <BotoesLoja />
+            </div>
+            <Foto
+              versoes={paes}
+              sizes="(max-width: 860px) calc(100vw - 48px), 560px"
+              alt="Cesto com cinco pães e dois peixes na grama, com a multidão ao fundo"
+              className={b.paes}
+            />
+          </div>
+        </section>
+      </main>
+    </Pagina>
   );
 }
-
-/* ===================== STYLES ===================== */
-
-const styles: { [k: string]: React.CSSProperties } = {
-  page: {
-    minHeight: "100vh",
-    backgroundColor: "#f8fafc",
-    color: "#0f172a",
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-    overflowX: "hidden",
-  },
-
-  header: {
-    position: "sticky",
-    top: 0,
-    backgroundColor: "white",
-    borderBottom: "1px solid #e2e8f0",
-  },
-
-  headerInner: {
-    maxWidth: 1100,
-    margin: "0 auto",
-    padding: "16px",
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: 12,
-  },
-
-  brand: {
-    fontWeight: 900,
-    fontSize: 18,
-    textDecoration: "none",
-    color: "#0f172a",
-  },
-
-  nav: {
-    display: "flex",
-    gap: 14,
-    flexWrap: "wrap",
-  },
-
-  navLink: {
-    textDecoration: "none",
-    fontWeight: 700,
-    color: "#475569",
-  },
-
-  hero: {
-    padding: "70px 20px 50px",
-    textAlign: "center",
-  },
-
-  heroInner: {
-    maxWidth: 900,
-    margin: "0 auto",
-  },
-
-  badge: {
-    backgroundColor: "#e0f2fe",
-    color: "#0369a1",
-    padding: "6px 14px",
-    borderRadius: 999,
-    fontSize: 14,
-    fontWeight: 700,
-  },
-
-  title: {
-    fontSize: "clamp(28px, 6vw, 48px)",
-    fontWeight: 900,
-    marginTop: 20,
-  },
-
-  subtitle: {
-    marginTop: 16,
-    color: "#475569",
-    fontSize: 18,
-    lineHeight: 1.6,
-  },
-
-  ctaRow: {
-    marginTop: 24,
-    display: "flex",
-    gap: 12,
-    flexWrap: "wrap",
-    justifyContent: "center",
-  },
-
-  primaryButton: {
-    backgroundColor: "#2563eb",
-    color: "white",
-    padding: "14px 20px",
-    borderRadius: 12,
-    textDecoration: "none",
-    fontWeight: 800,
-  },
-
-  secondaryButton: {
-    border: "1px solid #2563eb",
-    color: "#2563eb",
-    padding: "14px 20px",
-    borderRadius: 12,
-    textDecoration: "none",
-    fontWeight: 800,
-  },
-
-  note: {
-    width: "100%",
-    marginTop: 8,
-    fontSize: 13,
-    color: "#64748b",
-  },
-
-  highlightRow: {
-    marginTop: 30,
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-    gap: 16,
-  },
-
-  highlightCard: {
-    padding: 20,
-    borderRadius: 14,
-    backgroundColor: "white",
-    border: "1px solid #e2e8f0",
-  },
-
-  highlightTitle: {
-    fontWeight: 800,
-    marginBottom: 6,
-  },
-
-  highlightText: {
-    color: "#475569",
-    fontSize: 14,
-  },
-
-  section: {
-    padding: "60px 20px",
-    backgroundColor: "#f1f5f9",
-  },
-
-  sectionInner: {
-    maxWidth: 1000,
-    margin: "0 auto",
-  },
-
-  sectionTitle: {
-    textAlign: "center",
-    fontSize: 28,
-    fontWeight: 900,
-    marginBottom: 40,
-  },
-
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-    gap: 20,
-  },
-
-  card: {
-    padding: 24,
-    borderRadius: 16,
-    backgroundColor: "white",
-    border: "1px solid #e2e8f0",
-  },
-
-  cardTitle: {
-    fontWeight: 800,
-    marginBottom: 8,
-  },
-
-  cardText: {
-    color: "#475569",
-    fontSize: 15,
-  },
-
-  finalCta: {
-    marginTop: 40,
-    padding: 24,
-    borderRadius: 16,
-    backgroundColor: "white",
-    border: "1px solid #e2e8f0",
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    gap: 16,
-    alignItems: "center",
-  },
-
-  finalTitle: {
-    fontWeight: 900,
-  },
-
-  finalText: {
-    color: "#475569",
-    fontSize: 14,
-  },
-
-  finalActions: {
-    display: "flex",
-    gap: 12,
-    flexWrap: "wrap",
-  },
-
-  footer: {
-    padding: 30,
-    textAlign: "center",
-    backgroundColor: "#0f172a",
-    color: "white",
-    fontSize: 14,
-    marginTop: 50,
-  },
-
-  footerLinks: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: "0 24px",
-    marginBottom: 8,
-  },
-
-  footerLink: {
-    display: "inline-flex",
-    alignItems: "center",
-    minHeight: 44,
-    color: "white",
-  },
-};
